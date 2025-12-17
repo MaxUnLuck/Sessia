@@ -1,0 +1,135 @@
+﻿<Window x:Class="UserInterfaceWatchSulemanov.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UserInterfaceWatchSulemanov"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="632" Width="800">
+    <Window.Background>
+        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="#FFD2D9E4"/>
+            <GradientStop Color="#FFC0C2C4" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+
+    <Window.Resources>
+        <ControlTemplate x:Key="NoMouseOverButtonTemplate"   
+             TargetType="Button">
+            <Border Background="{TemplateBinding Background}"  
+      BorderBrush="{TemplateBinding BorderBrush}"  
+      BorderThickness="{TemplateBinding BorderThickness}">
+                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"  
+                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </Border>
+
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsEnabled"  
+         Value="False">
+                    <Setter Property="Background"  
+          Value="{x:Static SystemColors.ControlLightBrush}" />
+                    <Setter Property="Foreground"  
+          Value="{x:Static SystemColors.GrayTextBrush}" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+    </Window.Resources>
+
+    <Grid Margin="0,0,0,0">
+
+
+
+
+        <Rectangle HorizontalAlignment="Left" Height="425" Margin="25,33,0,0" VerticalAlignment="Top" Width="280">
+            <Rectangle.Fill>
+                <ImageBrush ImageSource="/Rectangle 25.png"/>
+            </Rectangle.Fill>
+        </Rectangle>
+
+
+
+
+
+        <Rectangle x:Name="BGList" HorizontalAlignment="Left" Height="395" Margin="40,48,0,0" VerticalAlignment="Top" Width="250" Fill="#FFF0F2F6"/>
+
+
+
+
+
+        <Rectangle HorizontalAlignment="Left" Height="150" Margin="325,308,0,0" VerticalAlignment="Top" Width="450">
+            <Rectangle.Fill>
+                <ImageBrush ImageSource="/Rectangle 23.png"/>
+            </Rectangle.Fill>
+        </Rectangle>
+
+
+
+
+
+        <Rectangle HorizontalAlignment="Left" Height="100" Margin="25,483,0,0" VerticalAlignment="Top" Width="750">
+            <Rectangle.Fill>
+                <ImageBrush ImageSource="/Images/BackGroundNavigate.png"/>
+            </Rectangle.Fill>
+        </Rectangle>
+
+
+
+
+        <TextBlock x:Name="TimeHHMM" HorizontalAlignment="Left" FontFamily="pack://application:,,,/UserInterfaceWatchSulemanov;component/Font/DigitalNumbers-Regular.ttf#Digital Numbers" TextWrapping="Wrap" Text="HH:MM" VerticalAlignment="Top" Height="106" Width="450" TextAlignment="Center" FontSize="88" Margin="325,308,0,0">
+            <TextBlock.Foreground>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="White"/>
+                    <GradientStop Color="#FF598EB4" Offset="1"/>
+                    <GradientStop Color="#FFF2F9FE" Offset="0.22"/>
+                    <GradientStop Color="#FFE8F4FD" Offset="0.71"/>
+                    <GradientStop Color="#FFCEEBFF" Offset="0.72"/>
+                </LinearGradientBrush>
+            </TextBlock.Foreground>
+        </TextBlock>
+        <TextBlock x:Name="TimeDDMMYYYY" HorizontalAlignment="Left" FontFamily="pack://application:,,,/UserInterfaceWatchSulemanov;component/Font/DigitalNumbers-Regular.ttf#Digital Numbers" TextWrapping="Wrap" Text="DD:MM:YYYY" VerticalAlignment="Top" Height="41" Width="450" TextAlignment="Center" Margin="265,417,0,0" FontSize="30">
+            <TextBlock.Foreground>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="White"/>
+                    <GradientStop Color="#FF598EB4" Offset="1"/>
+                    <GradientStop Color="#FFF2F9FE" Offset="0.22"/>
+                    <GradientStop Color="#FFE8F4FD" Offset="0.71"/>
+                    <GradientStop Color="#FFCEEBFF" Offset="0.72"/>
+                </LinearGradientBrush>
+            </TextBlock.Foreground>
+        </TextBlock>
+
+
+
+
+        <Button Template="{StaticResource NoMouseOverButtonTemplate}" FontFamily="Dhurjati" x:Name="BNMain" Content="Главная" HorizontalAlignment="Left" Margin="50,493,0,0" VerticalAlignment="Top" Width="160" Height="80" Click="BNMain_Click" BorderBrush="{x:Null}" Foreground="White" FontSize="24" >
+            <Button.Background>
+                <ImageBrush ImageSource="/Rectangle 23 (1).png" Stretch="Fill"/>
+            </Button.Background>
+        </Button>
+        <Button Template="{StaticResource NoMouseOverButtonTemplate}" x:Name="MNSetting" Content="Настройи" HorizontalAlignment="Left" Margin="230,493,0,0" VerticalAlignment="Top" Width="160" Height="80" Click="MNSetting_Click" BorderBrush="{x:Null}" Foreground="White" FontSize="24" FontFamily="Dhurjati" >
+            <Button.Background>
+                <ImageBrush ImageSource="/Rectangle 23 (1).png"/>
+            </Button.Background>
+        </Button>
+        <Button Template="{StaticResource NoMouseOverButtonTemplate}" x:Name="BNArchive" Content="Архивация" HorizontalAlignment="Left" Margin="410,493,0,0" VerticalAlignment="Top" Width="160" Height="80" Click="BNArchive_Click" BorderBrush="{x:Null}" Foreground="White" FontSize="24" FontFamily="Dhurjati" >
+            <Button.Background>
+                <ImageBrush ImageSource="/Rectangle 23 (1).png"/>
+            </Button.Background>
+        </Button>
+        <Button Template="{StaticResource NoMouseOverButtonTemplate}" x:Name="BNAboutProgram" Content="О программе" HorizontalAlignment="Left" Margin="590,493,0,0" VerticalAlignment="Top" Width="160" Height="80" Click="BNAboutProgram_Click" BorderBrush="{x:Null}" Foreground="White" FontSize="24" FontFamily="Dhurjati" >
+            <Button.Background>
+                <ImageBrush ImageSource="/Rectangle 23 (1).png"/>
+            </Button.Background>
+        </Button>
+        <ListBox x:Name="ListOfTimeStamps" Margin="40,44,510,173" Background="{x:Null}" BorderBrush="{x:Null}" SelectionChanged="UpdateSellection"/>
+        <Rectangle HorizontalAlignment="Left" Height="250" Margin="325,33,0,0" VerticalAlignment="Top" Width="450">
+            <Rectangle.Fill>
+                <ImageBrush ImageSource="/Main.png"/>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle x:Name="BGFrame" HorizontalAlignment="Left" Height="220" Margin="340,48,0,0" VerticalAlignment="Top" Width="420" Fill="#FFF0F2F6"/>
+        <Frame x:Name="PanelContent" Content="Frame" Margin="340,48,40,348" Source="/FrameMain.xaml" Height="220" NavigationUIVisibility="Hidden" Width="420"/>
+
+    </Grid>
+</Window>
